@@ -1,5 +1,9 @@
 # 新海园 · 朝晖
 
+**[进入 3D 校园漫游 ↗](https://sweetdragon0402.github.io/xinhai-campus-cycles/)**　·　[单文件离线版](https://raw.githubusercontent.com/sweetdragon0402/xinhai-campus-cycles/main/docs/index.html)
+
+电脑用 WASD 行走，拖动视角，F 切换飞行，Q/E 升降。手机用左侧摇杆移动，拖动画面转向。底部可直达七处地标。网页版使用简化的 WebGL 2 模型，无需安装 Blender。
+
 江苏省新海高级中学的三维校园漫游。镜头从苍梧路北门出发，穿过广场，绕过钟楼与天文台，最后升到教学区上空。
 
 **[观看或下载 4K 成片](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3.mp4)**　·　[无声版](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Silent.mp4)　·　[Blender 工程](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-Cycles.blend)　·　[完整制作包](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Project.zip)
@@ -26,3 +30,4 @@
 - **检查细节**　参阅 [40 帧分镜图](preview/Review.jpg)、[渲染步骤与素材出处](docs/production.md) 和 [SHA-256 校验值](SHA256SUMS)。
 
 项目使用 [Poly Haven](https://polyhaven.com/) 的开放素材。参考航拍原片未随项目发布。
+
