@@ -1,3 +1,4 @@
+import {inspections} from './inspection.js'
 import {hall} from './hall.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -49,6 +50,18 @@ let hallView, resumeCampus=false, previousAudio='', current=-1,running=!reduced,
 let locked=false,hover=false,dragging=false,wasRunning=false,modal=null,lastButton=null,tipTimer,hideTimer,noteTimer
 let transition=null,last=0,fpsTime=0,fpsN=0,quality=1,seekKey=false
 const moveKeys=new Set,stops=[],rows=[],pins=[]
+const detail=inspections({$,open:()=>pane('detail'),close:()=>closePane(false),activate:showDetail,leave:()=>jump(sceneTime,false)})
+function showDetail(s){
+ const chapter=chapters[s.chapter]
+ const t=s.shot!=null?s.time:chapter.start+.44*chapter.duration
+ jump(t,false)
+ clearTimeout(tipTimer);$('#tip').classList.remove('visible')
+ detail.begin(s,viewer,()=>{dirty=true})
+ manual=true;locked=false;viewer.anchor=null
+ viewer.view(s.eye,s.aim,detail.lens(viewer.camera.aspect))
+ orbit.target.copy(viewer.target)
+ orbit.update();updateLight();state()
+}
 function notify(label){
  $('#toast').textContent=label;$('#toast').classList.add('visible')
  clearTimeout(noteTimer);noteTimer=setTimeout(()=>$('#toast').classList.remove('visible'),1700)
@@ -99,7 +112,7 @@ function toggleAudio(){
 $('#music').onclick=toggleAudio
 function lightClose(){$('#lights').hidden=true;$('#light').setAttribute('aria-expanded','false')}
 function updateLight(){
- const i=theme<0?(hallView?.active?0:chapters[Math.max(0,current)].light):theme
+ const i=theme<0?(hallView?.active?0:(detail.current?.light??chapters[Math.max(0,current)].light)):theme
  const s=$('#light')
  s.innerHTML=icon(themeIcons[i])+'<span>'+themes[i]+'</span>'+icon('arrow')
  s.setAttribute('aria-label','切换光照，当前'+(theme<0?'跟随镜头，':'')+themes[i])
@@ -170,6 +183,7 @@ function state(){
  paint();syncMusic(true);dirty=true;awake()
 }
 function jump(t,play=running){
+ if(detail.current){detail.finish();updateLight()}
  sceneTime=clamp(t,0,duration-.0001)
  running=play;manual=false;moveKeys.clear();transition=null
  orbit.enableDamping=false;orbit.update();orbit.enableDamping=true
@@ -181,6 +195,7 @@ function go(i,play=running){
 }
 function play(){
  if(!ready)return
+ if(detail.current){detail.finish();updateLight()}
  if(manual){moveKeys.clear();transition=null;manual=false}
  running=!running
  if(running&&sceneTime>=duration-.015)sceneTime=0
@@ -234,10 +249,14 @@ for(const [name,x,d,shotName] of [
  el.onclick=()=>{closePane(false);go(index,true)}
  $('#plan').appendChild(el);pins.push(el)
 }
-function tab(map){
- $('#gallery').hidden=map;$('#maps').hidden=!map
- $('#tabMap').setAttribute('aria-pressed',String(map));$('#tabList').setAttribute('aria-pressed',String(!map))
- if(!map&&current>=0)rows[current].scrollIntoView({block:'nearest'})
+function tab(mode){
+ const panels=[['list','tabList','gallery'],['map','tabMap','maps'],['detail','tabStudy','studyList']]
+ for(const [name,button,panel] of panels){
+  $('#'+panel).hidden=mode!==name
+  $('#'+button).setAttribute('aria-pressed',String(mode===name))
+ }
+ if(mode==='list'&&current>=0)rows[current].scrollIntoView({block:'nearest'})
+ if(mode==='detail')detail.reveal()
 }
 function pane(mode){
  if(modal)return
@@ -245,7 +264,7 @@ function pane(mode){
  modal=mode==='help'?$('#guide'):$('#drawer')
  wasRunning=running;running=false;music.pause()
  $('#veil').hidden=false;modal.hidden=false;$('#hud').inert=true
- if(mode!=='help')tab(mode==='map')
+ if(mode!=='help')tab(mode)
  state();(mode==='help'?$('#ok'):$('#close')).focus({preventScroll:true})
 }
 function closePane(restore=true){
@@ -255,7 +274,7 @@ function closePane(restore=true){
  if(restore){running=wasRunning;state()}
 }
 $('#browse').onclick=()=>pane('list');$('#map').onclick=()=>pane('map')
-$('#tabList').onclick=()=>tab(false);$('#tabMap').onclick=()=>tab(true)
+$('#tabList').onclick=()=>tab('list');$('#tabMap').onclick=()=>tab('map');$('#tabStudy').onclick=()=>tab('detail')
 $('#close').onclick=$('#ok').onclick=$('#veil').onclick=()=>closePane()
 $('#help').onclick=()=>pane('help')
 function free(){
@@ -268,7 +287,7 @@ function free(){
  dirty=true
 }
 function overhead(){
- closePane(false);free()
+ closePane(false);detail.finish();free();updateLight()
  const z=265/Math.tan(43*Math.PI/360)/Math.min(1,viewer.camera.aspect)
  const pos=[3,210,Math.min(1621,z)]
  viewer.view(pos,[3,209,1],43)
@@ -357,6 +376,11 @@ window.addEventListener('keydown',e=>{
  }
  if(key==='h'){e.preventDefault();if(!e.repeat)toggleHud();return}
  if(key==='tab'){locked=false;awake();return}
+ if(key==='i'&&!e.repeat){e.preventDefault();pane('detail');return}
+ if(detail.current){
+  if(key==='arrowleft'||key==='arrowright'){e.preventDefault();detail.step(key==='arrowleft'?-1:1);return}
+  if(key==='r'&&!e.repeat){e.preventDefault();showDetail(detail.current);return}
+ }
  if(e.code==='Space'&&e.target instanceof HTMLButtonElement&&e.target.matches(':focus-visible'))return
  if(e.target===seek&&['home','end','arrowleft','arrowright','arrowup','arrowdown'].includes(key))return
  awake()
@@ -378,12 +402,18 @@ function resize(){
  if(!viewer)return
  let scale=Math.min(devicePixelRatio||1,touch?1.43:1.75,Math.sqrt((touch?1710000:3456000)/(innerWidth*innerHeight)))*quality
  const w=Math.max(2,Math.round(innerWidth*scale)),h=Math.max(2,Math.round(innerHeight*scale))
- viewer.resize(w,h);dirty=true
+ viewer.resize(w,h)
+ if(detail.current&&!hallView?.active){
+  viewer.camera.fov=detail.lens(viewer.camera.aspect)
+  viewer.camera.updateProjectionMatrix()
+ }
+ dirty=true
 }
 window.addEventListener('resize',resize)
 function enterSchool(guide=false){
  if(!ready||hallView.active)return
  if(modal)closePane(false)
+ detail.finish()
  resumeCampus=running;running=false;manual=false;transition=null;moveKeys.clear()
  orbit.enabled=false;lightClose();locked=false
  hallView.enter(0,guide);updateLight();dirty=true
@@ -435,7 +465,7 @@ function frame(now){
  if(manual)move(dt,now)
  if(!dirty)return
  if(!manual)rail()
- viewer.light(theme<0?chapters[current].light:theme);viewer.draw(sceneTime)
+ viewer.light(theme<0?(detail.current?.light??chapters[current].light):theme);viewer.draw(detail.current?.time??sceneTime)
  dirty=false
 }
 function fail(msg){
@@ -474,6 +504,11 @@ async function boot(){
   const direct={south:'南门外',sign:'题名',north:'走进新海',lane:'车道旁',library:'书声',garden:'风过怡园',court:'门厅前',track:'紫色跑道',crest:'铜金校徽',basket:'球场一角'}
   const target=chapters.find(s=>s.name===direct[route])
   if(target)jump(target.start+target.duration*.44,false)
+  if(route==='details')pane('detail')
+  if(route.startsWith('view-')){
+   const s=detail.findStudy(route.slice(5))
+   if(s)showDetail(s)
+  }
   if(location.hash==='#school'||location.hash==='#walk')enterSchool(location.hash==='#walk')
   if(route==='rooms'){enterSchool();hallView.list()}
   const entry=/^room-([0-9]{1,3})$/.exec(route)

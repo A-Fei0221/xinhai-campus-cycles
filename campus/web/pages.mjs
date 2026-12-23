@@ -39,7 +39,7 @@ save(JSON.stringify(data),'tour')
 save(gzipSync(fs.readFileSync('build/xinhai.glb'),{level:8}).toString('base64'),'scene')
 fs.writeFileSync(path.join(out,'campus.json'),JSON.stringify(manifest,null,1)+'\n')
 const boot=read('web/start.js').replace('/*manifest*/',()=>JSON.stringify(manifest))
-const html=tmpl.replace('<!--app-->',()=>'<script>'+boot+'</script>').replace('<button id="retry"', '<a style="display:block;color:#dfd4f8;font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:20px" href="lite.html">打开轻量版</a><button id="retry"')
+const html=tmpl.replace('<!--app-->',()=>'<script>'+boot+'</script>').replace('<button id="retry"', '<a style="display:block;color:#dfd4f8;font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:14px 10px 4px" href="details.html">先看校园图册</a><a style="display:block;color:#dfd4f8;font-size:12px;text-underline-offset:4px;padding:8px" href="lite.html">打开轻量版</a><button id="retry"')
 fs.writeFileSync(path.join(out,'index.html'),html)
 console.log(out,manifest.files.length,'parts',manifest.model)
 // Direct model download reuses the exact same scene bytes. No second GLB.
@@ -51,3 +51,14 @@ const modelHTML=read('web/model.html')
  .replace('/*bytes*/',()=>String(size))
  .replace('/*MB*/',()=>(size/1e6).toFixed(1))
 fs.writeFileSync(path.join(out,'model.html'),modelHTML)
+
+// A fresh checkout already supplies stills for this exact GLB. They are kept
+// separate from the initial WebGL payload, and can be regenerated with npm run album.
+const albumSource=path.resolve('../docs')
+const released=path.join(albumSource,'campus.json')
+if(albumSource!==out&&fs.existsSync(released)&&JSON.parse(read(released)).model===manifest.model){
+ for(const f of ['album','details.html']){
+  const from=path.join(albumSource,f)
+  if(fs.existsSync(from))fs.cpSync(from,path.join(out,f),{recursive:true,force:false})
+ }
+}

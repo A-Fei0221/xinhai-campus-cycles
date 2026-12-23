@@ -1,8 +1,23 @@
 # 新海园 · 江苏省新海高级中学
 
-**[进入三维校园 ↗](https://a-fei0221.github.io/xinhai-campus-cycles/)**　·　[任选教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载校园 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)　·　[轻量版](https://a-fei0221.github.io/xinhai-campus-cycles/lite.html)
+**[进入三维校园 ↗](https://a-fei0221.github.io/xinhai-campus-cycles/)**　·　[72 景图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)　·　[任选教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载校园 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)　·　[轻量版](https://a-fei0221.github.io/xinhai-campus-cycles/lite.html)
 
 从苍梧路北门进入校园，沿着 35 个镜头看白天、黄昏和晚自习。也可以走进高一凌云楼、高二修远楼和高三登高楼，从教室后排走过玻璃长廊，顺着折返楼梯下到天井。
+
+### 近看模型
+
+点图片打开同一位置的三维视图。手机上可以先翻[模型图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)，放大看图后再进入三维场景。图册分七组，共 72 个位置。
+
+| 校服 · 正面 | 行健石 · 同道鼎新 | 南门 · 右侧保安亭 |
+|:---:|:---:|:---:|
+| [![校服正面](docs/album/uniform.webp)](https://a-fei0221.github.io/xinhai-campus-cycles/#view-uniform) | [![同道鼎新](docs/album/inscription.webp)](https://a-fei0221.github.io/xinhai-campus-cycles/#view-inscription) | [![闸机与伸缩门](docs/album/turnstile.webp)](https://a-fei0221.github.io/xinhai-campus-cycles/#view-turnstile) |
+| [背面](https://a-fei0221.github.io/xinhai-campus-cycles/#view-uniform-back) · [胸章](https://a-fei0221.github.io/xinhai-campus-cycles/#view-badge) · [裤缝](https://a-fei0221.github.io/xinhai-campus-cycles/#view-stripe) | [铭牌斜面](https://a-fei0221.github.io/xinhai-campus-cycles/#view-inscription-side) · [行健](https://a-fei0221.github.io/xinhai-campus-cycles/#view-xingjian-ink) · [普爱](https://a-fei0221.github.io/xinhai-campus-cycles/#view-puai-ink) | [北门栏杆](https://a-fei0221.github.io/xinhai-campus-cycles/#view-barrier) · [伸缩门](https://a-fei0221.github.io/xinhai-campus-cycles/#view-folding-gate) · [南门校牌](https://a-fei0221.github.io/xinhai-campus-cycles/#view-nameplate) |
+
+在三维校园里打开「目录 → 模型细节」，或按 **I**。用左右键切换，按 **R** 复位，**Esc** 回到漫游。校服近景把场景中的四个人物排在一起，返回后恢复原来的站位和动作。
+
+### 走进教学楼
+
+[天井夜景](https://a-fei0221.github.io/xinhai-campus-cycles/#view-evening)　·　[下沉内院](https://a-fei0221.github.io/xinhai-campus-cycles/#view-atrium)　·　[天井影壁](https://a-fei0221.github.io/xinhai-campus-cycles/#view-screen-wall)　·　[课桌椅](https://a-fei0221.github.io/xinhai-campus-cycles/#view-desk)　·　[后墙板报](https://a-fei0221.github.io/xinhai-campus-cycles/#view-back-wall)
 
 | 教学楼 | 进入教室 | 板书示例 |
 |---|---|---|

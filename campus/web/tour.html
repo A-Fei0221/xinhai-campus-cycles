@@ -125,6 +125,46 @@ kbd{font:500 12px/1.4 var(--clock);color:var(--accent)}
 @media(max-height:510px) and (orientation:landscape){#hud{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#lights{top:calc(env(safe-area-inset-top,0px) + 57px)}.brand b{font-size:16px}.brand small{display:none}#mark{width:25px;height:32px}footer{gap:2px}.command{height:36px}.round{width:33px;height:33px}#play{width:36px;height:36px}.chapterNo{font-size:11px}#current{font-size:23px;margin-top:5px}.dock button{height:30px}.dock{padding:2px 4px}#tip{display:none}.overview{align-items:center}#scrub{height:25px}#maps{padding:10px 16px}.tabs{padding:5px 14px 4px 22px}#plan{max-width:280px;margin:auto}#plan button{font-size:10px;padding:5px 6px}#mapTop{margin-top:10px}.modalBox{padding:16px 22px}li{font-size:12px;padding:7px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /*inside*/
+/* Model inspection uses a distinct control bar, leaving the film timeline intact. */
+body.examining footer,body.examining #tip{display:none}
+#studyBar{display:flex;align-items:end;justify-content:space-between;gap:16px;width:100%;text-shadow:0 1px 16px #11152588}
+#studyBar h2{font:500 clamp(28px,2.7vw,48px)/1.15 var(--serif);letter-spacing:.08em;margin:9px 0 0}
+#studyCaption{margin:8px 0 0;color:#f4f0fc;font-size:13px;letter-spacing:.045em}
+#studyBar nav{display:flex;align-items:center;padding:6px;border-radius:28px;pointer-events:auto;flex:none;background:#151526a8}
+#studyBar nav button{font-size:13px;letter-spacing:.04em;min-width:39px;height:39px;padding:0 13px;border-radius:22px}
+#studyBar nav button:hover{background:#ffffff20}
+#studyBar nav .icon{width:17px;height:17px}
+#studyBar #studyExit{background:#f6f2ff;color:#3a2250;margin-left:4px}
+#studyBar #studyExit:hover{background:white}
+#studyNum{font-family:var(--clock);font-variant-numeric:tabular-nums}
+#studyList{overflow:auto;padding:0 23px 24px;scrollbar-width:thin;scrollbar-color:#b2a9df66 transparent}
+#studyList h3{display:flex;align-items:center;gap:12px;font:500 15px var(--serif);letter-spacing:.1em;color:var(--accent);margin:21px 0 13px}
+#studyList h3:after{content:'';height:1px;flex:auto;background:#ffffff1c}
+.studyGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.studyGrid button{display:flex;justify-content:start;white-space:normal;text-align:left;letter-spacing:.05em;font-size:13px;background:#ffffff0a;border-radius:9px;padding:10px 12px;min-height:42px;line-height:1.37}
+.studyGrid button:hover{background:#ffffff19}
+.studyGrid button[aria-pressed=true]{background:#e6d9fb;color:#412357}
+@media(max-width:780px){
+ #studyBar{align-items:start;flex-direction:column;gap:14px}
+ #studyBar h2{font-size:25px}
+ #studyCaption{font-size:12px}
+ #studyBar nav{align-self:center;justify-content:space-between;max-width:100%;padding:4px;min-width:min(336px,100%)}
+ #studyBar nav button{height:37px;padding:0 9px;font-size:12px}
+}
+@media(max-width:475px){
+ .tabs{gap:clamp(8px,3vw,14px);padding:9px 12px 9px 17px}
+ .tabs .label{font-size:14px;letter-spacing:.02em;height:38px}
+ #studyList{padding:0 13px 21px}
+ .studyGrid button{padding:10px;font-size:12px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #studyBar{align-items:center;flex-direction:row;gap:8px}
+ #studyCaption{display:none}
+ #studyBar h2{font-size:20px;letter-spacing:.025em;margin:4px 0 0}
+ #studyBar nav{min-width:0}
+ #studyBar nav button{height:31px;padding:0 8px;font-size:12px}
+ #studyBar .chapterNo{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -167,14 +207,27 @@ kbd{font:500 12px/1.4 var(--clock);color:var(--accent)}
 <button id="help" class="round" title="操作指南" data-icon="help"></button>
 </div>
 </footer>
+<div id="studyBar" hidden>
+ <div aria-live="polite"><div class="chapterNo"><span id="studyNum"></span><i class="rule"></i><span id="studyGroup"></span></div>
+  <h2 id="studyName"></h2><p id="studyCaption"></p>
+ </div>
+ <nav class="hint" aria-label="查看模型细节">
+  <button id="studyPrev" title="上一个细节（←）" data-icon="prev"></button>
+  <button id="studySelect" title="模型细节（I）" data-icon="list"><span>细节</span></button>
+  <button id="studyNext" title="下一个细节（→）" data-icon="next"></button>
+  <button id="studyReset" title="还原视角（R）">复位</button>
+  <button id="studyExit" title="回到镜头（Esc）">回到漫游</button>
+ </nav>
+</div>
 <!--hall-->
 </div>
 <div id="lights" class="miniPop" hidden></div>
 <div id="toast" role="status"></div>
 <div id="veil" hidden></div>
 <aside id="drawer" class="panel" hidden role="dialog" aria-label="浏览校园" aria-modal="true">
-<div class="tabs"><button id="tabList" class="label">镜头目录</button><button id="tabMap" class="label">校园地图</button><button id="close" class="round" title="关闭" data-icon="x"></button></div>
+<div class="tabs"><button id="tabList" class="label">镜头目录</button><button id="tabMap" class="label">校园地图</button><button id="tabStudy" class="label">模型细节</button><button id="close" class="round" title="关闭" data-icon="x"></button></div>
 <div id="gallery"></div>
+<div id="studyList" hidden></div>
 <div id="maps" hidden>
  <div id="plan"><div id="north">N<i></i></div></div>
  <button id="mapTop">俯瞰全校</button>
@@ -191,7 +244,7 @@ kbd{font:500 12px/1.4 var(--clock);color:var(--accent)}
 <li>暂停或继续 · 切换镜头<kbd>空格 · ← →</kbd></li>
 <li>隐藏界面 · 音乐 · 全屏<kbd>H · M · F</kbd></li>
 <li>进入教学楼 · 返回校园<kbd>B · Esc</kbd></li>
-<li>地图 · 镜头目录<kbd>G · C</kbd></li>
+<li>地图 · 镜头目录 · 细节<kbd>G · C · I</kbd></li>
 </ul>
 <p>教学楼里用摇杆或 WASD 行走。按 G 或点击楼层图选教室，按 L 读板书。人物和课题为示意，建筑比例与陈设按实拍估建。</p>
 </div>

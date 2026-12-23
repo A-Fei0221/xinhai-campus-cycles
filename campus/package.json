@@ -11,6 +11,8 @@
     "preview": "node test/verify.cjs && node test/rooms.cjs",
     "film": "node test/film.cjs",
     "pages": "node web/pages.mjs",
+    "album": "node test/studies.mjs && node web/album.mjs && node web/album.mjs --standalone",
+    "check:album": "node test/gallery.cjs && node test/details.cjs build/site/index.html",
     "restore": "node web/restore.mjs"
   },
   "dependencies": {

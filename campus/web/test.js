@@ -1,3 +1,5 @@
+import {showUniforms} from './showcase.mjs'
+window.presentKit=showUniforms
 import {anchor} from './timeline.mjs'
 import {vector} from './engine.js'
 import {Viewer} from './engine.js';

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f2">
+<meta name="description" content="从校服、题刻、天井到教室和操场。细看江苏省新海高级中学的三维校园模型，任选一张进入同角度三维视图。">
+<link rel="icon" href="data:,">
+<title>新海园 · 校园模型图册</title>
+<style>
+:root{--paper:#f8f7f3;--ink:#27212d;--faint:#746e79;--plum:#5c2e6e;--line:#dedbe0;
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif CN","SimSun",serif;
+ --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ --mono:"SFMono-Regular",Consolas,monospace;--edge:clamp(20px,5vw,90px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:74px;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure{margin:0}
+button,a{font:inherit;color:inherit;text-decoration:none;letter-spacing:inherit;touch-action:manipulation}
+button{padding:0;cursor:pointer;appearance:none;background:none;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid #b778d4;outline-offset:4px}
+[hidden]{display:none!important}
+svg{flex:none}img{display:block;max-width:100%}
+.ico{height:1.28em;width:1.28em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+main,header,footer{width:min(100% - 2*var(--edge),1460px);margin:auto}
+header,.bar,.brand,.action,.title,.commands,.pageRow,.row,.link,.caption,.count,.extra,footer{display:flex;align-items:center}
+header,footer,.title,.pageRow,.row,.caption{justify-content:space-between}
+header{height:94px;gap:16px}
+.brand{gap:14px}.brand>svg{width:35px;height:45px}
+.brand strong{display:block;font:600 19px/1.4 var(--serif);letter-spacing:.11em}
+.brand small{display:block;font:9px/1.8 var(--sans);letter-spacing:.134em;color:var(--faint)}
+.action{gap:clamp(18px,2.3vw,38px);font-size:14px;color:#463751}
+.link{gap:.5em;white-space:nowrap}
+.link:hover,.jump:hover,.extra a:hover,.action>a:hover{text-decoration:underline;text-underline-offset:.3em}
+.action .tour{color:white;background:var(--plum);padding:10px 18px;border-radius:24px}
+.action .tour:hover{background:#492056;text-decoration:none}
+.hero{position:relative;width:100%;height:clamp(315px,29.8vw,457px);isolation:isolate;overflow:hidden;color:#fff;background:#191728;border-radius:4px}
+.hero>img,.wash{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero>img{object-fit:cover;object-position:center 47%}
+.wash{z-index:-1;background:linear-gradient(91deg,#161128f2 0%,#211832be 23%,#24192c41 57%,#100e1c0f),linear-gradient(0deg,#0e081958,transparent 32%)}
+.hero article{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px clamp(28px,4.5vw,80px)}
+.hero .issue{display:flex;align-items:center;font-size:12px;letter-spacing:.2em;color:#eddfca;gap:15px}
+.issue:before{content:'';height:1px;width:31px;background:#dcc7a6}
+h1{font:500 clamp(57px,5.8vw,92px)/1.3 var(--serif);letter-spacing:.14em;margin:9px 0 6px -.025em}
+.hero article p{font-size:14px;letter-spacing:.17em;color:#f5eff7}
+.hero a{margin-top:clamp(21px,2.2vw,36px);font-size:13px;letter-spacing:.06em;border-bottom:1px solid #ffffff9c;padding:4px 0}
+.hero a:hover{text-decoration:none;border-color:white}
+.jump{position:absolute;right:24px;bottom:18px;font-size:12px;letter-spacing:.08em;text-shadow:0 2px 6px #110921}
+.jump .ico{width:15px;margin-left:.3em}
+.title{padding:clamp(28px,3vw,51px) 0 10px;gap:18px}
+.title h2{font:600 clamp(24px,2vw,32px)/1.45 var(--serif);letter-spacing:.09em}
+.title p{color:var(--faint);font-size:13px;letter-spacing:.04em}
+.sort{position:sticky;top:0;z-index:1;background:var(--paper);margin-bottom:24px;border-bottom:1px solid var(--line)}
+#kinds{display:flex;align-items:stretch;gap:clamp(18px,2.12vw,35px);overflow-x:auto;scrollbar-width:none}
+#kinds::-webkit-scrollbar{display:none}
+#kinds button{flex:none;min-height:51px;padding:8px 0 12px;position:relative;color:#656068;letter-spacing:.05em;font-size:14px}
+#kinds button:hover{color:var(--plum)}
+#kinds button[aria-pressed=true]{color:var(--plum);font-weight:600}
+#kinds button[aria-pressed=true]:after{content:'';height:3px;position:absolute;inset:auto 0 0;background:var(--plum)}
+#kinds button:focus-visible{outline-offset:-3px}
+#kinds small{font:11px var(--mono);padding-left:5px;vertical-align:1px;color:#857689}
+#plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,45px) clamp(14px,1.75vw,29px)}
+.plate{text-align:left;display:block;min-width:0}
+.image{display:block;aspect-ratio:16/9;overflow:hidden;background:#e3dfe3;border-radius:3px;position:relative}
+.image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.zoom{display:flex;justify-content:center;align-items:center;position:absolute;right:12px;bottom:12px;width:35px;height:35px;background:#19132aa6;color:white;border-radius:50%;opacity:0;transition:opacity .25s}
+.plate:focus-visible .zoom{opacity:1}
+@media(hover:hover){.plate:hover img{transform:scale(1.037)}.plate:hover .zoom{opacity:1}.plate:hover strong{color:var(--plum)}}
+.row{margin:13px 0 4px;gap:12px}
+.row strong{font:600 clamp(17px,1.42vw,22px)/1.4 var(--serif);letter-spacing:.066em}
+.row b{font:12px/1.4 var(--mono);color:#8c8090;letter-spacing:.06em}
+.sub{display:block;color:#746e78;font-size:13px;line-height:1.6;letter-spacing:.025em}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:29px 0 38px;color:var(--faint);font-size:12px;gap:22px}
+footer p{max-width:830px;line-height:1.95}
+.extra{gap:20px;white-space:nowrap;color:#57315f}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;width:100%;height:100%;height:100dvh;max-width:100%;max-height:100%;padding:0;background:#14121b;color:#faf9fc;overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+dialog::backdrop{background:#14121b}
+.pageRow,.caption{max-width:1520px;margin:0 auto;width:100%;flex:none;gap:14px}
+.pageRow{padding:0 0 13px}
+.count{letter-spacing:.079em;font-size:13px;gap:16px;color:#ece4f2}
+.count span{font:12px var(--mono);color:#c8bacc}
+.count i{display:block;background:#cfc2d44d;width:1px;height:13px}
+.commands{gap:8px}
+.commands button{width:42px;height:42px;flex:none;border-radius:50%;display:flex;justify-content:center;align-items:center}
+.commands button:hover{background:#fff2}
+#close{background:#ffffff14;margin-left:12px}
+.commands .ico{width:22px;height:22px}
+#big{flex:1 1 auto;position:relative;min-height:0;display:flex;justify-content:center;align-items:center;touch-action:pan-y pinch-zoom}
+#big img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.caption{padding:18px 0 6px}
+.caption h3{font:500 clamp(21px,2.05vw,32px)/1.4 var(--serif);letter-spacing:.09em}
+#note{font-size:13px;color:#c4b9ca;margin-top:4px;letter-spacing:.05em}
+.caption .link{border-radius:24px;justify-content:center;color:#381a46;background:#f4ecfd;min-height:45px;padding:10px 21px;font-size:14px;letter-spacing:.045em}
+.caption .link:hover{background:white;text-decoration:none}
+#large{color:#e8e2f0;font-size:13px}
+@media(max-width:1050px){:root{--edge:4vw}.title{padding-top:28px}.action{gap:17px}#plates{grid-template-columns:repeat(2,minmax(0,1fr))}.sort:after{content:'';position:absolute;inset:0 -1px 1px auto;width:16px;background:linear-gradient(90deg,transparent,var(--paper));pointer-events:none}#kinds{padding-right:16px}footer{display:block}footer .extra{margin-top:14px}}
+@media(max-width:710px){
+ :root{--edge:18px}
+ header{height:74px}.brand{gap:10px}.brand strong{font-size:16px;letter-spacing:.066em}.brand small{font-size:7px;letter-spacing:.1em}.brand>svg{width:27px;height:35px}
+ .action>a:not(.tour){display:none}.action .tour{font-size:12px;padding:8px 13px}
+ .hero{height:clamp(257px,62vw,340px)}.hero>img{object-position:47% 50%}.wash{background:linear-gradient(90deg,#17142cec,#241c30a0 37%,#24192c25 92%),linear-gradient(0deg,#120a2373,transparent 43%)}
+ .hero article{padding:18px 24px}.hero .issue{font-size:11px;gap:10px}.issue:before{width:19px}h1{font-size:49px;margin:9px 0 3px}.hero article p{font-size:12px;letter-spacing:.1em}.hero a{font-size:12px}
+ .jump{font-size:10px;right:15px;bottom:13px}
+ .title{display:block;padding:24px 0 5px}.title p{font-size:12px;margin-top:4px}
+ #kinds{gap:21px}#kinds button{font-size:13px;min-height:44px;padding-bottom:10px}
+ .sort{margin:0 0 18px}
+ .caption{flex-wrap:wrap;gap:16px;padding-top:15px}.caption .extra{width:100%;justify-content:space-between}
+ #open3d{margin-left:auto;font-size:13px;min-height:42px}
+ .count{gap:10px;font-size:12px}.count span{font-size:11px}.commands{gap:0}.commands button{width:37px;height:37px}
+ dialog[open]{padding-left:14px;padding-right:14px}
+ #close{margin-left:5px}
+}
+@media(max-width:560px){#plates{grid-template-columns:1fr;gap:26px}.row{margin:10px 0 2px}.row strong{font-size:19px}.sub{font-size:12px}footer{margin-top:34px;padding:20px 0 27px}}
+@media(max-width:378px){.brand small{display:none}.brand strong{font-size:14px}.brand>svg{width:24px}.action .tour{font-size:11px;padding:8px 10px}.hero article{padding-left:18px}.hero article p{font-size:11px}}
+@media(max-height:530px) and (orientation:landscape){
+ dialog[open]{padding-top:4px;padding-bottom:5px}
+ .pageRow{padding:0 0 4px}.commands button{height:34px;width:34px}.caption{padding:5px 0 0;gap:5px;flex-wrap:nowrap}.caption h3{font-size:17px}.caption .extra{width:auto;gap:13px}.caption .link,#open3d{font-size:12px;min-height:35px;padding:5px 13px}#note{font-size:11px;margin-top:1px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6M7 10h6"/></symbol>
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+</svg>
+<header>
+ <div class="brand">
+ <svg viewBox="90 50 467 582" aria-label="紫白盾形校徽" role="img"><defs><clipPath id="crest"><path d="M94 118C262 33 382 33 553 118L550 354C545 491 455 584 324 628C184 584 106 485 98 354Z"/></clipPath></defs><image href="/*crest*/" width="640" height="640" clip-path="url(#crest)"/></svg>
+ <div><strong>江苏省新海高级中学</strong><small>JIANGSU XINHAI SENIOR HIGH SCHOOL</small></div>
+ </div>
+ <nav class="action" aria-label="三维校园">
+  <a href="TOUR_PATH#rooms">任选教室</a>
+  <a href="MODEL_PATH">下载模型</a>
+  <a class="link tour" href="TOUR_PATH">校园漫游 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+ </nav>
+</header>
+<main>
+ <section class="hero" aria-label="晚自习的天井">
+  <img id="cover" /*cover*/ width="1344" height="756" alt="晚自习时的长窗与红砖天井" fetchpriority="high">
+  <div class="wash"></div>
+  <article><div class="issue">连云港 · 苍梧路 58 号</div>
+   <h1>新海园</h1>
+   <p>校园模型图册　/　七组 · 七十二景</p>
+   <a class="link" href="TOUR_PATH#view-evening">走进晚自习的天井 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+  <button class="jump" id="heroZoom">修远楼 · 夜 <svg class="ico" aria-hidden="true"><use href="#magnify"/></svg></button>
+ </section>
+ <section aria-label="按主题查看">
+  <div class="title"><h2>校园细节</h2><p>点开图片放大，或进入同一位置的三维视图。</p></div>
+  <div class="sort"><nav id="kinds" aria-label="选择主题"></nav></div>
+  <div id="plates"></div>
+ </section>
+ <noscript>请在浏览器中允许本地 JavaScript 以打开图册。</noscript>
+</main>
+<footer>
+ <p>本图册为三维模型渲染。校园按影像与在校生描述估建，人物和板书为示意。校服特写临时调整了人物站位，铭牌小字和被遮挡的笔画按可见部分补绘。个人作品，非学校官方发布。</p>
+ <div class="extra"><a href="TOUR_PATH#rooms">教室</a><a href="MODEL_PATH">GLB 模型</a><a href="https://github.com/A-Fei0221/xinhai-campus-cycles/tree/main/campus">建模说明 ↗</a></div>
+</footer>
+<dialog id="lightbox" aria-labelledby="photoTitle" aria-describedby="note">
+ <div class="pageRow">
+  <div class="count"><span id="position"></span><i></i><b id="folder"></b></div>
+  <div class="commands">
+   <button id="prev" aria-label="上一张" title="上一张（←）"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button id="next" aria-label="下一张" title="下一张（→）"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button id="close" aria-label="关闭" title="关闭（Esc）" autofocus><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+ </div>
+ <figure id="big"><img alt="" id="full"></figure>
+ <div class="caption">
+  <div aria-live="polite"><h3 id="photoTitle"></h3><p id="note"></p></div>
+  <div class="extra"><a id="large">打开大图 ↗</a>
+  <a class="link" id="open3d"><svg class="ico" aria-hidden="true"><use href="#cube"/></svg>进入三维视图</a></div>
+ </div>
+</dialog>
+<script>
+const {views,sections,standalone,delivery,tour}=/*dataset*/
+const $=id=>document.getElementById(id)
+const byId=new Map(views.map(s=>[s.id,s]))
+const groups=new Map(sections.map(s=>[s.id,s.label]))
+const featured=['uniform','inscription','turnstile','uniform-back','barrier','evening','atrium','desk','math-1','pavilion','bronze','track-above']
+const tabs=[{id:'picked',label:'精选',items:featured.map(id=>byId.get(id))},
+ ...sections.map(s=>({...s,items:views.filter(v=>v.section===s.id)})),
+ {id:'all',label:'全部',items:views}]
+const modal=$('lightbox'),grid=$('plates')
+const cover=byId.get('evening')
+if(standalone)$('cover').src=cover.src
+let selected,shown,scope=[],focusBefore=null
+const serial=n=>String(n).padStart(2,'0')
+function putHash(h){
+ try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch{}
+}
+function choose(tab,adjust=false){
+ const bound=$('kinds').getBoundingClientRect()
+ const scrollBack=adjust&&grid.getBoundingClientRect().top<bound.bottom+15
+ selected=tab
+ for(const t of tabs)t.el.setAttribute('aria-pressed',String(t===tab))
+ const pos=tab.el.getBoundingClientRect()
+ if(pos.left<bound.left+5||pos.right>bound.right-14)$('kinds').scrollLeft+=pos.left-bound.left-22
+ grid.replaceChildren()
+ for(const s of tab.items){
+  const b=document.createElement('button')
+  b.className='plate';b.dataset.id=s.id;b.setAttribute('aria-label','放大查看'+s.name)
+  b.innerHTML='<span class="image"><img width="1344" height="756"><span class="zoom"><svg class="ico" aria-hidden="true"><use href="#magnify"/></svg></span></span><span class="row"><strong></strong><b></b></span><span class="sub"></span>'
+  const img=b.querySelector('img')
+  img.loading='lazy';img.decoding='async';img.src=s.src;img.alt=s.name
+  b.querySelector('strong').textContent=s.name
+  b.querySelector('b').textContent=s.no
+  b.querySelector('.sub').textContent=s.note
+  b.onclick=()=>show(s,b)
+  grid.appendChild(b)
+ }
+ if(adjust)putHash(tab.id==='picked'?'':'set-'+tab.id)
+ if(scrollBack)window.scrollTo(0,scrollY+grid.getBoundingClientRect().top-bound.height-19)
+}
+for(const t of tabs){
+ const b=document.createElement('button')
+ b.textContent=t.label;b.dataset.group=t.id
+ const count=document.createElement('small')
+ count.textContent=t.items.length;b.appendChild(count)
+ b.onclick=()=>choose(t,true)
+ t.el=b;$('kinds').appendChild(b)
+}
+function show(s,origin){
+ if(!s)return
+ if(!modal.open){
+  focusBefore=origin||null
+  scope=selected.items.includes(s)?selected.items:views
+ }
+ shown=s
+ const n=scope.indexOf(s)
+ $('position').textContent=serial(n+1)+' / '+scope.length
+ $('folder').textContent=groups.get(s.section)
+ $('full').src=s.src;$('full').alt=s.name
+ $('photoTitle').textContent=s.name;$('note').textContent=s.note
+ $('open3d').href=tour+'#view-'+s.id
+ const link=$('large')
+ if(standalone){link.href=delivery?'./新海高中·'+s.name+'.jpg':'./views/'+s.id+'.jpg';link.textContent='查看原图 ↗'}
+ else{link.href=s.src;link.textContent='打开大图 ↗'}
+ link.target='_blank';link.rel='noopener'
+ putHash(s.id)
+ if(!modal.open)modal.showModal()
+}
+function step(d){show(scope[(scope.indexOf(shown)+d+scope.length)%scope.length])}
+$('heroZoom').onclick=e=>show(cover,e.currentTarget)
+$('close').onclick=()=>modal.close()
+modal.onclose=()=>{
+ shown=null
+ putHash(selected.id==='picked'?'':'set-'+selected.id)
+ focusBefore?.focus({preventScroll:true})
+}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+document.addEventListener('keydown',e=>{
+ if(!modal.open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();step(e.key==='ArrowRight'?1:-1)
+ }
+})
+let start=null
+$('big').addEventListener('touchstart',e=>{
+ start=e.touches.length===1&&(window.visualViewport?.scale??1)<=1.001?[e.touches[0].clientX,e.touches[0].clientY]:null
+},{passive:true})
+$('big').addEventListener('touchend',e=>{
+ if(!start||e.touches.length)return
+ const dx=e.changedTouches[0].clientX-start[0],dy=e.changedTouches[0].clientY-start[1]
+ if(Math.abs(dx)>58&&Math.abs(dx)>Math.abs(dy)*1.6)step(dx>0?-1:1)
+ start=null
+},{passive:true})
+$('big').addEventListener('touchcancel',()=>{start=null})
+function enter(){
+ const id=location.hash.slice(1)
+ const direct=byId.get(id)
+ const tab=tabs.find(t=>t.id===(direct?.section||id.replace(/^set-/,'')))||tabs[0]
+ choose(tab)
+ if(direct)show(direct)
+ else if(modal.open)modal.close()
+}
+window.addEventListener('hashchange',enter)
+enter()
+</script>
+</body>
+</html>

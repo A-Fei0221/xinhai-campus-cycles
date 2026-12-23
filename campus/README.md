@@ -1,6 +1,6 @@
 # 新海园的 Three.js 工程
 
-[进入校园](https://a-fei0221.github.io/xinhai-campus-cycles/)　·　[教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)
+[进入校园](https://a-fei0221.github.io/xinhai-campus-cycles/)　·　[模型图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)　·　[教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)
 
 ## 运行与离线打包
 
@@ -20,6 +20,25 @@ npm run build
 - `web/restore.mjs` 读取 `../docs/campus.json`，校验分块和完整模型的 SHA-256，再解出模型、全景天空、纹理、缩略图和音乐。网页和源码共用一份模型数据。
 - `npm run pages` 将静态站点写到 `build/site`。发布时将生成文件复制到 `../docs/`，保留该目录中的轻量版、制作笔记和 `.nojekyll`。
 - `npm run preview` 检查离线版、手机布局、120 间教室的贴图和 360 个站位。`node test/download.cjs ../docs/model.html` 检查模型下载与本地文件是否一致。默认使用 macOS 上的 Edge，其他环境可用 `EDGE_PATH` 指定 Chromium。
+
+### 模型细节与图册
+
+直接打开仓库的 `docs/details.html`，可以先看按主题分类的渲染图。点击「进入三维视图」会打开对应的模型位置。漫游中的「目录 → 模型细节」与这份图册共用同一组数据。按 I 选择细节、左右键切换、R 复位、Esc 返回。
+
+- `web/studies.mjs` 记录 72 处视点、目标、光照和展示时间。例如 `#view-uniform` 看校服，`#view-inscription` 看铭牌，`#view-evening` 看天井夜景。
+- `web/showcase.mjs` 临时排列四名人物以便对照衣领、肩袖和裤缝。切回漫游时还原实例，模型与影片时间轴保持不变。
+- `npm run pages` 会沿用同版本模型已发布的图册。修改模型后，在本目录依次运行以下命令即可重新渲染。需要支持 WebGL 2 的 Chromium 与 FFmpeg（含 libwebp）。
+
+```sh
+npm run build
+npm run pages
+node test/studies.mjs --refresh
+node web/album.mjs
+node web/album.mjs --standalone
+npm run check:album
+```
+
+静态站点使用 `build/site/details.html` 和 `build/site/album/`。单文件预览为 `build/新海高中·模型图册.html`，内嵌全部预览图。离线三维链接、原图和模型下载分别使用同目录下的 `test.html`、`views/` 和 `xinhai.glb`。已有渲染缓存时运行 `npm run album` 可跳过重复渲染。
 
 ### 年级与课堂
 
