@@ -1,0 +1,24 @@
+{
+  "name": "xinhai-campus",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "江苏省新海高级中学与苍梧路校园漫游",
+  "scripts": {
+    "build": "node web/bundle.mjs tour build/test.html",
+    "camera": "node web/camera.mjs && node test/walkcheck.mjs",
+    "test": "node test/validate.cjs",
+    "preview": "node test/verify.cjs && node test/rooms.cjs",
+    "film": "node test/film.cjs",
+    "pages": "node web/pages.mjs",
+    "restore": "node web/restore.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}

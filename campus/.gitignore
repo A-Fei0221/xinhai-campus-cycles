@@ -1,0 +1,13 @@
+node_modules/
+build/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+refs/
+assets/*
+!assets/campus-letters.json
+!assets/skies.json
+test/*.jpg
+test/*.png
+test/*.mp4

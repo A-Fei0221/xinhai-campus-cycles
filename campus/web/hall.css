@@ -1,0 +1,150 @@
+.dock #school{color:#211430;background:linear-gradient(115deg,#f8f2ff,#e4d2ff);font-weight:600;margin-left:3px;gap:6px;box-shadow:0 1px 6px #180c2c38}
+.dock #school:hover{background:#fff}.dock #school svg.icon{width:17px;height:17px}
+body.inside footer,body.inside #tip{display:none}
+body.inside #hud{background:linear-gradient(180deg,#11142978,transparent 21%,transparent 66%,#0b102134 78%,#100e21b8)}
+#interior{display:flex;flex-direction:column;gap:19px;pointer-events:none}
+#interior nav,#interior button,#interior select,#interior input,#pad{pointer-events:auto}
+#roomStatus{font-family:var(--serif);font-size:clamp(25px,2.35vw,40px);font-weight:600;letter-spacing:.075em;text-shadow:0 2px 12px #08122c72}
+#walkBar,#roomPick,#routeState,#roomMeta,#routeHead{display:flex;align-items:center}
+#routeState{justify-content:space-between;gap:16px}
+#roomMeta{font-weight:450;letter-spacing:.121em;font-size:12px;gap:10px;margin-bottom:6px}
+#roomMeta i{height:6px;width:6px;border-radius:50%;background:#dfc5fc;box-shadow:0 0 9px #dfc5fc95}
+#roomOverview{min-width:140px}
+#roomPick{padding:4px 6px 4px 4px;gap:2px;border-radius:23px;background:rgba(21,20,34,.62)}
+#roomPick label{display:flex;align-items:center;position:relative;overflow:hidden;border-radius:19px}
+#roomPick label:after{content:'';position:absolute;width:5px;height:5px;right:13px;top:13px;transform:rotate(45deg);border:solid #efeaff;border-width:0 1.4px 1.4px 0;pointer-events:none}
+#roomPick select{color:white;appearance:none;font:inherit;font-size:13px;letter-spacing:.06em;height:35px;border:0;cursor:pointer;padding:0 27px 0 13px;background:none}
+#roomPick select:focus{outline:0;background:#ffffff19}
+#roomPick select option{color:white;background:#28243b}
+#roomPick select:hover,#roomPick button:hover,#walkBar .round:hover,#leave:hover{background:#ffffff20}
+#roomPick .bar{width:1px;height:16px;background:#ffffff38}
+#leave{position:fixed;top:calc(env(safe-area-inset-top,0px) + clamp(20px,4.4vh,54px) + 67px);left:calc(env(safe-area-inset-left,0px) + var(--edge));border-radius:26px;padding:0 14px;height:37px;font-size:13px;gap:8px;background:#14132484}
+#leave .icon{width:17px}
+#walkBar{gap:15px}
+#follow{height:43px;color:#251833;background:#f1e7ff;border-radius:25px;letter-spacing:.065em;font-weight:600;padding:0 18px 0 16px}
+#follow .icon{width:16px;height:16px;stroke-width:1;fill:currentColor}
+#follow:hover{background:white}
+#walkScrub{display:flex;align-items:center;gap:14px;flex:1;min-width:55px;font:13px var(--clock);font-variant-numeric:tabular-nums}
+#walkSeek{appearance:none;flex:1;min-width:45px;width:40px;height:26px;cursor:pointer;background:transparent;margin:0;touch-action:none;--progress:0%}
+#walkSeek::-webkit-slider-runnable-track{height:4px;border-radius:6px;background:linear-gradient(90deg,#e3c9ff 0 var(--progress),#ffffff4d var(--progress) 100%)}
+#walkSeek::-webkit-slider-thumb{appearance:none;border-radius:50%;background:#fff;width:12px;height:12px;box-shadow:0 2px 4px #0003;margin-top:-4px}
+#walkSeek::-moz-range-track{height:4px;border-radius:6px;background:linear-gradient(90deg,#e3c9ff 0 var(--progress),#ffffff4d var(--progress) 100%)}
+#walkSeek::-moz-range-thumb{background:#fff;border:none;border-radius:50%;width:12px;height:12px}
+#walkHint{font-size:12px;letter-spacing:.063em;color:#fff;text-shadow:0 1px 3px #170a2180}
+#pad{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(20px,4.7vh,56px) + 148px);left:calc(env(safe-area-inset-left,0px) + var(--edge));width:94px;height:94px;border-radius:50%;background:#17132750;touch-action:none;cursor:move;display:grid;place-items:center;transition:opacity .19s;opacity:.85}
+#pad:active{opacity:1}
+#pad i{position:absolute;height:33px;width:33px;border-radius:50%;background:#e3d4ffde;box-shadow:0 2px 8px #0e0c2854,inset 0 0 0 1px #fff6}
+#pad svg{position:absolute;width:92%;height:92%;stroke:#fff;stroke-width:2.05;stroke-linecap:round;fill:none}
+#pad svg path{pointer-events:none}
+#indoorMap{position:fixed;top:calc(env(safe-area-inset-top,0px) + clamp(20px,4.4vh,54px) + 62px);right:calc(env(safe-area-inset-right,0px) + var(--edge));width:213px;box-shadow:0 4px 12px #16112910;border-radius:15px;background:#181b2dd1;padding:7px 10px 6px;pointer-events:none}
+#indoorMap svg{display:block;width:100%;overflow:visible}
+#indoorMap .iLegend{display:flex;justify-content:space-between;color:#e2e2f1;font-size:10px;letter-spacing:.067em;margin-top:1px}
+body.quiet #interior :is(button,select,nav,input,#pad){pointer-events:none}
+#interior.guiding #pad{opacity:0;pointer-events:none}
+@media(min-width:1000px) and (hover:hover){#pad{width:74px;height:74px;opacity:.6}#pad i{width:27px;height:27px}}
+@media(max-width:1000px){#walkHint{display:none}#indoorMap{width:182px}#roomPick select{font-size:12px}}
+@media(max-width:740px){
+ #indoorMap{width:140px;top:calc(env(safe-area-inset-top,0px) + 61px);padding:7px 9px;border-radius:10px}
+ #indoorMap .iLegend{font-size:9px;letter-spacing:.01em}
+ #leave{top:calc(env(safe-area-inset-top,0px) + 62px);height:33px;font-size:12px;padding:0 10px}
+ #roomPick{border-radius:19px;padding:2px}
+ #roomPick select{height:30px;padding:0 21px 0 9px;letter-spacing:.016em;font-size:12px}
+ #roomPick label:after{top:10px;right:9px}
+ #roomPick .bar{height:13px}
+ #interior{gap:8px}#roomStatus{font-size:24px}#roomOverview{min-width:0}
+ #walkBar{gap:8px}#walkScrub{gap:8px;font-size:12px}#walkBar .round{width:29px}
+ #follow{padding:0 12px;gap:5px;font-size:12px;height:36px}
+ #moveHelp{display:none}
+ .dock #school{width:auto;font-size:12px;padding:0 11px}
+ .dock #school span{display:inline}
+ #pad{bottom:calc(env(safe-area-inset-bottom,0px) + 169px);width:82px;height:82px}
+ #roomMeta{font-size:11px;margin-bottom:3px;gap:6px}
+}
+@media(max-width:580px){
+ #routeState{display:block}
+ #roomOverview{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+ #roomMeta{margin:2px 0 0}#roomStatus{font:600 19px var(--serif)}
+ #roomPick{width:max-content}
+ #roomPick select{height:32px;padding:0 25px 0 12px}
+ #roomPick label:after{top:11px}
+ .dock #school svg.icon{display:none}
+ #interior #jumpMark{display:none}
+ #walkScrub time:last-child{display:none}
+ .overview{align-items:flex-end}
+ #text{min-width:0}#current{font-size:22px;letter-spacing:.025em;white-space:nowrap}#where{font-size:10px;letter-spacing:.01em}
+ #shotNo{font-size:10px}.chapterNo{letter-spacing:.018em;gap:5px}.chapterNo .rule{width:10px}
+ .dock button{width:31px}.dock #school{padding:0 9px}
+ #resume{position:absolute;bottom:145px;left:var(--edge)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #leave{top:58px}#indoorMap{top:58px;width:132px}
+ #interior{gap:5px}#roomStatus{font-size:22px}#pad{bottom:110px;width:73px;height:73px}
+ #follow{height:34px}#walkHint{display:none}#roomPick{padding:2px}#roomPick select{height:30px}
+}
+/* The compass and list use the same north-up plan. */
+#interior #indoorMap{pointer-events:auto;cursor:pointer}
+body.quiet #interior #indoorMap{pointer-events:none}
+#lessonControls{display:flex;align-items:stretch;margin-top:7px;border-top:1px solid #ddd9ff2e;padding:5px 0 0}
+#lessonControls button{font-size:12px;line-height:1.3;padding:6px 1px;letter-spacing:.055em;border-radius:8px;flex:1;color:#faf7ff}
+#lessonControls #chooseClass{background:#eadcff;color:#242039;font-weight:600}
+#lessonControls #readBoard:hover{background:#ffffff24}
+#lessonPicker{width:min(824px,94vw);margin:auto;border:1px solid #f1ecff2b;background:#191a2af9;color:#f6f5ff;box-shadow:0 26px 112px #08091977;border-radius:24px;padding:27px 30px;max-height:89vh;max-height:89dvh;overflow:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;text-align:left;-webkit-user-select:text;user-select:text}
+#lessonPicker::backdrop{background:#0e0b203d;backdrop-filter:blur(8px)}
+.catalogueHead,.catalogueHead>div,#gradeTab,#levelTab,.wing>div,#readingFoot{display:flex}
+.catalogueHead{justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}
+.catalogueHead>div{flex-direction:column;gap:4px}
+#lessonKicker{font:12px/1.6 system-ui;color:#d1c7e8;letter-spacing:.08em}
+#lessonHeader{font:600 28px/1.35 var(--serif);letter-spacing:.055em;margin:0}
+#closeClass{background:#ffffff12;border-radius:50%;font:300 24px/1 system-ui;width:37px;height:37px;flex-shrink:0}
+#gradeTab,#levelTab{gap:6px}
+#gradeTab{background:#07091c6e;border-radius:15px;padding:5px}
+#gradeTab button,#levelTab button{transition:none;font-size:14px;padding:10px 12px;color:#dfdbe9;border-radius:11px}
+#gradeTab button{flex:1}
+#levelTab{margin-top:12px;margin-bottom:15px}
+#levelTab button{font-size:13px;padding:6px 14px}
+#gradeTab [aria-pressed=true]{background:#e8dbff;color:#2d1d40;font-weight:600}
+#levelTab [aria-pressed=true]{color:#f9efea;background:#443956}
+.wing{margin-top:14px}
+.wing>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.wing h3{color:#ded5f0;font-size:12px;font-weight:500;letter-spacing:.15em;margin:0 0 7px}
+.wing button{display:grid;grid-template-columns:max-content 1fr;grid-template-rows:23px auto;align-items:center;text-align:left;padding:12px 10px;gap:5px 7px;border-radius:12px;background:#ffffff0c;border:1px solid #f2edff18;white-space:normal;min-height:87px}
+.wing button b{color:#ddcaf8;font:500 12px/22px var(--clock);width:22px;text-align:center;border-radius:6px;background:#d3b3ff13}
+.wing button span{font-weight:600;letter-spacing:.06em}
+.wing button small{grid-column:1/-1;font-size:12px;color:#d2cfde;line-height:1.45;align-self:start}
+.wing button[aria-current=true]{background:#61498570;border-color:#d6b7f3}
+.wing button:hover,#closeClass:hover,#levelTab button:hover{background-color:#ffffff21}
+#lessonGrid>p{font-size:12px;color:#bbc0d2;line-height:1.65;margin:18px 0 0}
+#boardPrint{width:100%;height:auto;display:block;border-radius:9px;max-height:41dvh;object-fit:contain}
+#lessonReading{display:grid;gap:12px;margin:19px 0}
+#lessonReading p{display:grid;grid-template-columns:48px 1fr;gap:8px;margin:0;font:16px/1.63 var(--serif)}
+#lessonReading b{font:500 12px/26px system-ui;color:#e4cef8;letter-spacing:.1em}
+#readingFoot{justify-content:flex-end;gap:9px}
+#readingFoot button{border-radius:25px;padding:11px 19px;background:#e2dafe14}
+#readingFoot #atBoard{color:#2d1c41;background:#e9d8ff}
+@media(max-width:700px){
+ #lessonPicker{border-radius:20px;padding:19px 16px;max-height:89vh;max-height:89dvh}
+ #lessonHeader{font-size:23px}#lessonKicker{font-size:11px;letter-spacing:.03em}
+ .catalogueHead{margin-bottom:13px}
+ #gradeTab{gap:2px;padding:4px;border-radius:13px}
+ #gradeTab button{font-size:12px;padding:9px 1px;letter-spacing:0}
+ #levelTab{margin:10px 0 6px}
+ #levelTab button{flex:1;padding:6px 7px}
+ .wing>div{gap:5px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wing button{padding:7px 9px;min-height:66px;gap:3px 6px}
+ .wing button:last-child{grid-column:1/-1;grid-template-columns:22px 40px 1fr;grid-template-rows:auto;min-height:44px}
+ .wing button:last-child small{grid-column:3;align-self:center}
+ .wing button small{font-size:11px}
+ #lessonReading p{font-size:15px;grid-template-columns:35px 1fr}
+ #lessonControls{padding:4px 0 0;margin-top:4px}
+ #lessonControls button{font-size:11px;padding:5px 1px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ #indoorMap svg{height:52px}
+ #lessonControls{margin-top:3px;padding-top:3px}
+ #lessonControls button{font-size:11px}
+ #lessonPicker{padding:15px 23px}
+ .catalogueHead{margin-bottom:8px}
+ .catalogueHead>div{flex-direction:row-reverse;align-items:center;gap:14px}
+ #lessonHeader{font-size:20px}
+ #gradeTab button{padding:7px}
+}

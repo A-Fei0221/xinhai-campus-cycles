@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#221832"><link rel="icon" href="data:,">
+<title>新海园 · 下载校园模型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161220;color:#fcf9fe;font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:950px;margin:0 auto;padding:clamp(20px,5vw,56px) clamp(22px,5vw,52px)}
+nav,section{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav{font-size:13px;color:#daccf3}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}nav em{display:flex;align-items:center;gap:12px;letter-spacing:.12em;font-style:normal}
+img{width:33px;height:33px;object-fit:contain;border-radius:6px}
+figure{margin:24px 0;background:#34283e url('/*splash*/') center/cover no-repeat;aspect-ratio:2.21;border-radius:19px;box-shadow:inset 0 0 0 1px #fff2}
+h1{font:600 clamp(25px,4vw,38px)/1.35 "Songti SC",serif;letter-spacing:.08em;margin:5px 0}
+small{font-size:12px;letter-spacing:.126em;color:#cfbcf3}p{max-width:68ch;line-height:1.95;color:#dbd6e0}
+button,.save{display:inline-block;cursor:pointer;border:0;background:#e8daff;color:#291b3f;border-radius:32px;font:600 15px/1.4 system-ui;padding:14px 26px;letter-spacing:.04em}button:hover,.save:hover{background:#f5ecff;text-decoration:none}
+[hidden]{display:none!important}button:disabled{opacity:.7;cursor:progress}
+progress{appearance:none;width:100%;margin-top:17px;height:4px;accent-color:#b898f1;border-radius:10px;border:none;overflow:hidden}
+progress::-webkit-progress-bar{background-color:#4a4058}progress::-webkit-progress-value{background-color:#e0c5f8}
+#state{line-height:1.7;min-height:22px;color:#d4c3ee;font-size:13px;margin:12px 0}
+footer{overflow-wrap:anywhere;letter-spacing:.04em;color:#b3aabc;border-top:1px solid #d0c3f52d;padding-top:16px;margin-top:24px;font-size:12px}
+@media(max-width:540px){nav em{letter-spacing:0;font-size:12px}nav{gap:10px}figure{aspect-ratio:1.64}button,.save{display:block;text-align:center;width:100%}small{font-size:11px}section>div:last-child{width:100%}}
+</style></head>
+<body><main>
+<nav><em><img alt="" src="/*logo*/">江苏省新海高级中学</em><a href="index.html">进入三维漫游 ↗</a></nav>
+<figure role="img" aria-label="校园实景模型渲染"></figure>
+<section>
+<div><small>glTF 2.0　 /　/*MB*/ MB　 /　内嵌材质</small><h1>新海园 · 校园模型</h1></div>
+<div><button id="pack">准备下载 GLB</button><a class="save" id="save" download="新海高中·校园模型.glb" hidden>保存 GLB</a></div>
+</section>
+<progress hidden id="progress" max="100" value="0"></progress><div id="state" role="status">在浏览器内从网页资源还原完整模型。建议在电脑上操作。</div>
+<p>模型以米为单位，包含校园建筑、紫色田径场、石刻、学生模型和 120 间教室的板书。可在 Blender 中选择“文件 → 导入 → glTF 2.0”打开。人物动作和相机路径由工程脚本生成，静态 GLB 不含动画。</p>
+<p>这是依据公开影像和在校生描述制作的三维复原。建筑尺寸、人物和教学内容为示意。</p>
+<footer><a href="https://github.com/A-Fei0221/xinhai-campus-cycles/tree/main/campus">查看建模源码和 Blender 导出步骤 ↗</a><br>SHA-256　<span id="digest"></span></footer>
+</main>
+<script>
+const {model,files}=/*manifest*/
+const $=s=>document.getElementById(s)
+$('digest').textContent=model
+const load=url=>new Promise((resolve,reject)=>{
+ const s=document.createElement('script')
+ s.src=url
+ s.onload=()=>{s.remove();resolve()}
+ s.onerror=()=>{s.remove();reject(Error('有分片未能加载，请重新准备下载。'))}
+ document.head.append(s)
+})
+$('pack').onclick=async()=>{
+ const pack=$('pack'),bar=$('progress'),state=$('state')
+ pack.disabled=true;bar.hidden=false;bar.value=0
+ window.xhParts=[]
+ try{
+  if(!('DecompressionStream'in window))throw Error('当前浏览器不支持本地解包，请使用较新版的浏览器。')
+  const chunks=files.map(([url,kind],i)=>({url,kind,i})).filter(x=>x.kind==='scene')
+  const blocks=[]
+  for(let j=0;j<chunks.length;j++){
+   const {url,i}=chunks[j]
+   state.textContent='正在读取模型　'+(j+1)+' / '+chunks.length
+   await load(url)
+   const raw=atob(window.xhParts[i])
+   window.xhParts[i]=null
+   const bytes=new Uint8Array(raw.length)
+   for(let q=0;q<raw.length;q++)bytes[q]=raw.charCodeAt(q)
+   blocks.push(bytes);bar.value=(j+1)*84/chunks.length
+  }
+  const stream=new Blob(blocks).stream().pipeThrough(new DecompressionStream('gzip'))
+  blocks.length=0
+  state.textContent='正在解包与校验…'
+  const bytes=await new Response(stream).arrayBuffer()
+  bar.value=93
+  if(bytes.byteLength!==/*bytes*/||new DataView(bytes).getUint32(0,true)!==0x46546c67)throw Error('模型不完整，请重试。')
+  let ok='已检查文件格式和大小。'
+  if(crypto.subtle){
+   const sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),i=>i.toString(16).padStart(2,'0')).join('')
+   if(sum!==model)throw Error('模型校验未通过，请刷新页面重试。')
+   ok='SHA-256 校验通过。'
+  }
+  $('save').href=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}))
+  $('save').hidden=false;pack.hidden=true;bar.value=100
+  state.textContent=ok+'点击“保存 GLB”即可下载。'
+ }catch(e){
+  pack.disabled=false;bar.hidden=true;state.textContent=e.message
+ }finally{window.xhParts=[]}
+}
+</script></body></html>

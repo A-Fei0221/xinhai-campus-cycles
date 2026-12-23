@@ -1,0 +1,71 @@
+<section id="interior" hidden aria-label="教学楼第一人称漫游">
+ <button class="hint" id="leave" title="返回校园" data-icon="back">返回校园</button>
+ <div id="indoorMap" class="hint">
+  <svg id="insidePlan" viewBox="0 0 94 54" aria-label="楼层位置示意" role="img">
+   <g id="walls" fill="#e8e2ff30" stroke="#faf5ffae" stroke-width=".44" stroke-linejoin="round">
+    <path d="M29 5.37H87V48.63H29V36.89H75.48V17.11H29Z"/>
+    <path d="M38.52 5.4V14.2 M47.76 5.4V14.2 M57 5.4V14.2 M66.24 5.4V14.2 M75.48 5.4V14.2 M29 14.2H75.48 M38.52 48.6V39.8 M47.76 48.6V39.8 M57 48.6V39.8 M66.24 48.6V39.8 M75.48 48.6V39.8 M29 39.8H75.48" fill="none"/>
+    <path d="M75.48 22.5H72.83V31.5H75.48M76.2 19.2H78.9V24H76.2Z M76.2 34.8H78.9V30H76.2Z"/>
+    <path d="M0 5.3H29V17.1H32.3V29.4H26V36.9H29V48.7H0" fill="#c3bccf14" stroke="#e9e5f344"/>
+    <path d="M32.3 17.6H41.5V29.2H32.3Z M33.9 17.6V29.2 M35.6 17.6V29.2 M38.2 17.6V29.2 M39.8 17.6V29.2 M64 22.73H69.9V31.27H64Z"/>
+    <path d="M0 32.55H38.2" fill="none" stroke-dasharray="1.6 1.6" stroke="#ebdcfa7d" stroke-width="1"/>
+   </g>
+   <g id="player">
+    <path d="M-5-9 Q0-11 5-9L0 0Z" fill="#ffcf8eaa"/>
+    <circle r="2.3" fill="#e7a540" stroke="#fff" stroke-width=".9"/>
+   </g>
+  </svg>
+  <div class="iLegend"><span id="mapArea"></span><span id="mapSide"></span></div>
+  <div id="lessonControls">
+   <button type="button" id="chooseClass" aria-haspopup="dialog">选教室</button>
+   <button type="button" id="readBoard" aria-haspopup="dialog">读板书</button>
+  </div>
+ </div>
+ <div id="routeState">
+  <div id="roomOverview">
+   <div id="roomMeta"><i></i><span id="schoolName"></span><span>·</span><span id="travelMode">自由行走</span></div>
+   <div id="roomStatus"></div>
+  </div>
+  <nav id="roomPick" class="hint" aria-label="切换位置">
+   <label><select aria-label="楼栋" title="楼栋" id="building"></select></label><i class="bar"></i>
+   <label><select aria-label="楼层" title="楼层" id="storey"></select></label><i class="bar"></i>
+   <label><select aria-label="位置" title="位置" id="roomPoint"></select></label>
+  </nav>
+ </div>
+ <div id="walkBar">
+  <button id="follow" title="下课路线">下课路线</button>
+  <button class="round" id="restart" data-icon="auto" title="从教室后排重新出发"></button>
+  <div id="walkScrub"><time id="walkTime">00:00</time><input id="walkSeek" min="0" max="115.5" type="range" step=".01" value="0" aria-label="下课路线进度"><time id="walkEnd">01:55</time></div>
+  <button class="round" id="jumpMark" data-icon="next" title="下一段路线"></button>
+  <span id="walkHint">WASD 行走　·　拖动看向四周</span>
+  <button class="round" id="clean" data-icon="eye" title="隐藏界面"></button>
+ </div>
+ <div class="hint" id="pad" aria-label="拖动摇杆移动">
+  <svg viewBox="0 0 90 90"><path d="m37 15 8-8 8 8m0 60-8 8-8-8M15 37l-8 8 8 8m60 0 8-8-8-8"/></svg><i></i>
+ </div>
+</section>
+
+<dialog id="lessonPicker" aria-labelledby="lessonHeader">
+ <div class="catalogueHead">
+  <div>
+   <div id="lessonKicker">新海园　/　教学区</div>
+   <h2 id="lessonHeader">选择教室</h2>
+  </div>
+  <button type="button" id="closeClass" aria-label="关闭">×</button>
+ </div>
+ <div id="lessonGrid">
+  <nav id="gradeTab" aria-label="年级"></nav>
+  <nav id="levelTab" aria-label="楼层"></nav>
+  <section class="wing"><h3>北侧</h3><div id="northRooms"></div></section>
+  <section class="wing"><h3>南侧</h3><div id="southRooms"></div></section>
+  <p>点选教室进入后排。A 至 E 表示模型里的位置，课题为按年级编写的示例。</p>
+ </div>
+ <div id="lessonDetail" hidden>
+  <div class="classprint"><canvas id="boardPrint"></canvas></div>
+  <div id="lessonReading"></div>
+  <div id="readingFoot">
+   <button id="fromBoard">换一间教室</button>
+   <button id="atBoard">走到黑板前</button>
+  </div>
+ </div>
+</dialog>

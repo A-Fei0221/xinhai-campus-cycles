@@ -1,16 +1,46 @@
-# 新海园 · 朝晖
+# 新海园 · 江苏省新海高级中学
 
-**[进入 3D 校园漫游 ↗](https://sweetdragon0402.github.io/xinhai-campus-cycles/)**　·　[单文件离线版](https://raw.githubusercontent.com/sweetdragon0402/xinhai-campus-cycles/main/docs/index.html)
+**[进入三维校园 ↗](https://a-fei0221.github.io/xinhai-campus-cycles/)**　·　[任选教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载校园 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)　·　[轻量版](https://a-fei0221.github.io/xinhai-campus-cycles/lite.html)
 
-电脑用 WASD 行走，拖动视角，F 切换飞行，Q/E 升降。手机用左侧摇杆移动，拖动画面转向。底部可直达七处地标。网页版使用简化的 WebGL 2 模型，无需安装 Blender。
+从苍梧路北门进入校园，沿着 35 个镜头看白天、黄昏和晚自习。也可以走进高一凌云楼、高二修远楼和高三登高楼，从教室后排走过玻璃长廊，顺着折返楼梯下到天井。
 
-江苏省新海高级中学的三维校园漫游。镜头从苍梧路北门出发，穿过广场，绕过钟楼与天文台，最后升到教学区上空。
+| 教学楼 | 进入教室 | 板书示例 |
+|---|---|---|
+| 凌云楼 · 高一 | [二层北侧 D](https://a-fei0221.github.io/xinhai-campus-cycles/#room-13) | 二次函数的顶点 |
+| 修远楼 · 高二 | [二层北侧 B](https://a-fei0221.github.io/xinhai-campus-cycles/#room-51) | 椭圆的焦点与离心率 |
+| 登高楼 · 高三 | [二层北侧 B](https://a-fei0221.github.io/xinhai-campus-cycles/#room-91) | 导数与函数的极值 |
 
-**[观看或下载 4K 成片](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3.mp4)**　·　[无声版](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Silent.mp4)　·　[Blender 工程](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-Cycles.blend)　·　[完整制作包](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Project.zip)
+楼层图中的 A 至 E 是模型位置。120 间教室有各自的投影、黑板推导和后墙思考题，均为分年级编写的示例。
+
+![校园、操场、教学楼与南门的实时渲染](preview/Campus.jpg)
+
+[北门车道](https://a-fei0221.github.io/xinhai-campus-cycles/#lane)　·　[图书馆](https://a-fei0221.github.io/xinhai-campus-cycles/#library)　·　[文轩亭](https://a-fei0221.github.io/xinhai-campus-cycles/#garden)　·　[篮球场](https://a-fei0221.github.io/xinhai-campus-cycles/#basket)　·　[门厅影壁](https://a-fei0221.github.io/xinhai-campus-cycles/#court)　·　[紫色跑道](https://a-fei0221.github.io/xinhai-campus-cycles/#track)　·　[南门校牌](https://a-fei0221.github.io/xinhai-campus-cycles/#sign)　·　[主楼铜金校徽](https://a-fei0221.github.io/xinhai-campus-cycles/#crest)
+
+| 操作 | 方式 |
+|---|---|
+| 暂停或继续、切换镜头 | 空格、左右方向键 |
+| 看向四周、缩放 | 拖动、滚轮或双指 |
+| 地图、镜头目录、音乐 | G、C、M |
+| 进入教学楼、返回 | B、Esc |
+| 教学楼内自由行走 | WASD 或手机摇杆 |
+| 教学楼内选教室、放大板书 | 点击楼层图上的按钮，或按 G、L |
+| 隐藏控件、全屏 | H、F |
+
+[Three.js 源码、离线打包与 Blender 生成步骤](campus/README.md) · [下载仓库](https://github.com/A-Fei0221/xinhai-campus-cycles/archive/refs/heads/main.zip)
+
+用支持 WebGL 2 的浏览器打开。场景根据公开影像及在校生描述估建，尺寸、室内布局和人物为艺术化复原。个人作品，非学校官方发布。
+
+新版已按实拍调整北门车道与伸缩门、南门右侧闸机、校牌题字、铜金校徽、“同道鼎新”铭牌、紫灰校服、天井影壁、图书馆及文轩亭。细节尚有估计，欢迎用近照补充。
+
+## 旧版《朝晖》 · Blender Cycles v3
+
+以下影片及工程保留原版八镜头，根目录中的 Python 和着色器文件仍对应 v3。
+
+**[观看或下载 4K 成片](https://github.com/A-Fei0221/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3.mp4)**　·　[无声版](https://github.com/A-Fei0221/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Silent.mp4)　·　[Blender 工程](https://github.com/A-Fei0221/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-Cycles.blend)　·　[完整制作包](https://github.com/A-Fei0221/xinhai-campus-cycles/releases/download/v3.0.0/Xinhai-V3-Project.zip)
 
 ![八个镜头的中点画面](preview/Third.jpg)
 
-## 场景与影片
+### 旧版场景与影片
 
 | 项目 | 规格 |
 |---|---|
@@ -23,10 +53,10 @@
 
 成片采用混合渲染。每段从起点、中点和终点取三张 Cycles 原生 4K 视图，其余帧利用每帧相机和三维网格进行深度重投影。局部遮挡和高光变化可能有偏差。工程中也保留了全部 1440 帧逐帧光线追踪的设置。
 
-## 使用
+### 使用旧版工程
 
 - **自由查看场景**　打开 Release 中的 `Xinhai-Cycles.blend`，按小键盘 0 退出相机视角。七张纹理及环境图已内嵌。
-- **复现视频**　下载 [v3.0.0 完整制作包](https://github.com/sweetdragon0402/xinhai-campus-cycles/releases/tag/v3.0.0)，解压到独立目录。包内含脚本、光追视图、几何缓存和音轨。仓库源码不含大型资源。
+- **复现视频**　下载 [v3.0.0 完整制作包](https://github.com/A-Fei0221/xinhai-campus-cycles/releases/tag/v3.0.0)，解压到独立目录。包内含脚本、光追视图、几何缓存和音轨。仓库源码不含大型资源。
 - **检查细节**　参阅 [40 帧分镜图](preview/Review.jpg)、[渲染步骤与素材出处](docs/production.md) 和 [SHA-256 校验值](SHA256SUMS)。
 
 项目使用 [Poly Haven](https://polyhaven.com/) 的开放素材。参考航拍原片未随项目发布。

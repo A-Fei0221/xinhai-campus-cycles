@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>新海高中 · 校园漫游</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14211f;color:white;font-family:"PingFang SC","Microsoft YaHei",sans-serif}canvas{position:fixed;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.frame{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0c191f83,transparent 19%,transparent 69%,#09181caf);display:flex;flex-direction:column;justify-content:space-between;padding:4vh 4vw}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{pointer-events:auto}
+b{font:600 clamp(16px,2vw,26px) "Songti SC",serif;letter-spacing:.12em;text-shadow:0 2px 8px #0b192944}
+small{display:block;font:11px Georgia;letter-spacing:.23em;color:#fffc;margin-top:6px}
+button{appearance:none;color:white;font:500 13px "PingFang SC",sans-serif;letter-spacing:.07em;padding:11px 17px;border:1px solid #ffffff55;background:#13201e61;backdrop-filter:blur(16px);cursor:pointer;border-radius:28px;white-space:nowrap}
+button:hover{background:#fff3}h1{font:500 clamp(24px,3vw,48px) "Songti SC",serif;margin:8px 0 0;letter-spacing:.1em}em{font-size:12px;font-style:normal;color:#fff9}
+#load{position:fixed;inset:0;background:#12221f;display:grid;place-content:center;z-index:10;font-size:17px;letter-spacing:.16em}
+@media(max-width:650px){footer{align-items:flex-start;flex-direction:column;gap:23px}small,em{display:none}button{padding:9px 11px}}
+</style><canvas></canvas><div class="frame"><header><div><b>江苏省新海高级中学</b><small>JIANGSU XINHAI SENIOR HIGH SCHOOL</small></div><nav><button id="light">晴日 ◐</button><button id="full">全屏</button></nav></header><footer><div><em id="counter">01 / 08</em><h1 id="place">苍梧路 · 校园全景</h1></div><nav><em>拖动旋转　滚轮缩放　</em><button id="prev">上一景</button><button id="play">暂停</button><button id="next">下一景</button></nav></footer></div>
+<div id="load">正在打开新海校园…</div><!--app--></html>
