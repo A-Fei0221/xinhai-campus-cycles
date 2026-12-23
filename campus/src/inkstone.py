@@ -47,8 +47,11 @@ strokes={
  [(37,63,1),(60,58,6),(67,60,7),(55,78,7),(40,90,4),(24,97,.4)],
  [(34,66,.4),(45,73,6),(67,86,9),(86,90,7),(98,93,.3)]]}
 def ink(ch,cx,cz,w,h):
+ return brush_shape(strokes[ch],cx,cz,w,h)
+
+def brush_shape(paths,cx,cz,w,h):
  shapes=[]
- for points in strokes[ch]:
+ for points in paths:
   a=np.asarray(points)
   t=np.r_[0,np.cumsum(np.linalg.norm(np.diff(a[:,:2],axis=0),axis=1))]
   row=PchipInterpolator(t,a)(np.linspace(0,t[-1],max(8,int(t[-1]/2))))

@@ -1,12 +1,14 @@
 # 新海园 · 江苏省新海高级中学
 
-**[进入三维校园 ↗](https://a-fei0221.github.io/xinhai-campus-cycles/)**　·　[72 景图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)　·　[任选教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载校园 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)　·　[轻量版](https://a-fei0221.github.io/xinhai-campus-cycles/lite.html)
+**[进入三维校园 ↗](https://a-fei0221.github.io/xinhai-campus-cycles/)**　·　[76 景图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)　·　[任选教室](https://a-fei0221.github.io/xinhai-campus-cycles/#rooms)　·　[下载校园 GLB](https://a-fei0221.github.io/xinhai-campus-cycles/model.html)　·　[下课路线](https://a-fei0221.github.io/xinhai-campus-cycles/#walk)　·　[轻量版](https://a-fei0221.github.io/xinhai-campus-cycles/lite.html)
 
 从苍梧路北门进入校园，沿着 35 个镜头看白天、黄昏和晚自习。也可以走进高一凌云楼、高二修远楼和高三登高楼，从教室后排走过玻璃长廊，顺着折返楼梯下到天井。
 
 ### 近看模型
 
-点图片打开同一位置的三维视图。手机上可以先翻[模型图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)，放大看图后再进入三维场景。图册分七组，共 72 个位置。
+点图片打开同一位置的三维视图。手机上可以先翻[模型图册](https://a-fei0221.github.io/xinhai-campus-cycles/details.html)，放大看图后再进入三维场景。图册分七组，共 76 个位置。
+
+[主席台北侧入口](https://a-fei0221.github.io/xinhai-campus-cycles/#view-stand)　·　[从校内进入操场](https://a-fei0221.github.io/xinhai-campus-cycles/#view-field-entry)　·　[文轩亭正立面](https://a-fei0221.github.io/xinhai-campus-cycles/#view-pavilion-roof)　·　[檐下悬钟](https://a-fei0221.github.io/xinhai-campus-cycles/#view-pavilion-bell)
 
 | 校服 · 正面 | 行健石 · 同道鼎新 | 南门 · 右侧保安亭 |
 |:---:|:---:|:---:|

@@ -102,10 +102,11 @@ def track():
   line((-34,0),(34,0));cyl(0,0,.199,.191,.004,'标线',16)
 def seats():
  # Rows of bent independent seat shells share three linked meshes.
- for stand,mat in [('海蓝','座蓝'),('月白','象牙铝'),('钴蓝','蓝')]:
+ for stand,mat,count in [('海蓝','座蓝',25),('月白','象牙铝',25),('钴蓝','蓝',25),
+                         ('海蓝短','座蓝',11),('月白短','象牙铝',11),('钴蓝短','蓝',11)]:
   part(S,'看台排椅 · '+stand,True,'prop')
-  for j in range(25):
-   y=(j-12)*.528
+  for j in range(count):
+   y=(j-(count-1)*.5)*.528
    profile=[(-.249,.145,.188),(-.201,.177,.246),(.066,.144,.243),(.143,.2,.239),(.194,.399,.222),(.214,.456,.198)]
    def vertex(p,side,delta=0):return (p[0],y+side*p[2],p[1]+delta)
    for a,b in zip(profile,profile[1:]):
@@ -117,20 +118,25 @@ def seats():
     a=profile[i]
     v=[vertex(a,k,d) for k,d in [(-1,0),(1,0),(1,-.033),(-1,-.033)]]
     face(v if i==0 else v[::-1],mat)
-  box(0,0,.024,.204,13.161,.094,'深铝',faces=31)
-  for j in range(7):box(0,(j-3)*2.031,-.013,.303,.106,.084,'黑铁',faces=31)
+  box(0,0,.024,.204,count*.528-.039,.094,'深铝',faces=31)
+  for j in range(count//4+1):box(0,(j-count//4*.5)*2.031,-.013,.303,.106,.084,'黑铁',faces=31)
 def grandstand():
  seats()
  part(S,'西看台 · 入口与主席台')
  with frame(fieldX,fieldY):
+  # North is on the right when looking west from the track.
+  north,south=-16.00,-9.65
+  runs=[(-71.805,north),(south,71.805)]
   for j in range(10):
-   box(48.63+.864*j,.0,.365*j+.125,.914,143.61,.366,'瓷白')
-   box(48.59+.864*j,.0,.127+.365*(j+1),.856,143.61,.056,'台阶')
+   for a,b in runs:
+    box(48.63+.864*j,(a+b)/2,.365*j+.125,.914,b-a,.366,'瓷白')
+    box(48.59+.864*j,(a+b)/2,.127+.365*(j+1),.856,b-a,.056,'台阶')
    if j>0:
     for sec in [-4,-3,-2,-1,1,2,3,4]:
      y=sec*15.829
-     if abs(sec)==1 and j<6:continue
+     if sec==1 and j<6:continue
      row='钴蓝' if j in (1,8) else '月白' if j%3==0 else '海蓝'
+     if sec==-1:row+='短';y=-19.57
      place('看台排椅 · '+row,48.594+.864*j,y,.184+.365*(j+1))
   for j in range(8):
    y=(j-3.5)*15.829
@@ -138,11 +144,13 @@ def grandstand():
    railing((48.54,y,.497),(56.425,y,3.815),.98,'钢')
   for i in range(29):
    y=(i-14)*5.09
+   if north<y<south:continue
    box(56.82,y,.103,.316,.318,3.616,'钢')
    beam((48.48,y,.21),(56.89,y,3.562),.182,'钢')
-   if i%2:beam((56.801,y,.317),(56.801,y+5.09,3.355),.126,'钢')
+   if i%2 and not y<north<y+5.09:beam((56.801,y,.317),(56.801,y+5.09,3.355),.126,'钢')
   for s in [-1,1]:
    railing((48.604,s*71.59,.588),(56.851,s*71.59,3.918),.989,'钢')
+   if s<0:continue
    box(51.61,12.334*s,.172,1.526,6.415,2.536,'瓷白')
    with frame(50.81,12.37*s,.196,-pi/2):entry(0,0,0,5.792,2.53,4)
   box(50.266,.0,.17,6.068,15.244,2.545,'红砖')
@@ -174,7 +182,30 @@ def grandstand():
     for j in range(14):quad(vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1),'膜白')
    for i in [0,14]:
     for j in [0,14]:post(vertex(i,j),(51.257,y,10.956),.021,'钢',5)
-  railing((56.84,-71.78,3.94),(56.84,71.78,3.94),.96,'铝框')
+  for a,b in runs:railing((56.84,a+.04,3.94),(56.84,b-.04,3.94),.96,'铝框')
+  part(S,'西看台 · 主席台北侧通道')
+  mid=(north+south)/2
+  # Slight fall from rubber apron to the paved campus walk.
+  def height(x):return .151-.107*(x-47.42)/(62.11-47.42)
+  for a,b in [(north,north+.28),(north+.28,south-.28),(south-.28,south)]:
+   quad((47.42,a,height(47.42)),(62.11,a,height(62.11)),(62.11,b,height(62.11)),(47.42,b,height(47.42)),'步道' if a>north and b<south else '深石')
+  for y,side in [(north,-1),(south,1)]:
+   # Finish the exposed edges of the ramp and sidewalk.
+   quad((56.86,y,.03),(59.42,y,.03),(59.42,y,height(59.42)),(56.86,y,height(56.86)),'深石')
+   box(60.745,y+side*.032,.032,2.65,.064,.09,'台阶')
+   # Closed stepped ends to the bleachers with sloping handrails.
+   for j in range(10):
+    x=48.63+.864*j
+    box(x,y,.039,.864,.176,.47+.365*j,'瓷白')
+    box(x,y,.509+.365*j,.865,.216,.041,'浅石')
+   railing((48.53,y,.546),(56.68,y,3.99),1.02,'钢',1.3,6)
+   box(56.79,y+side*.105,.065,.293,.292,3.75,'钢')
+   for x in (47.95,57.36):
+    box(x,y,.08,.41,.41,.55,'深石')
+    box(x,y,.63,.436,.436,.061,'台阶')
+  # Narrow transverse surface drain, outside the lane markings.
+  box(47.74,mid,.129,.238,south-north,.024,'深铝')
+  for j in range(79):box(47.74,north+.055+j*.08,.153,.218,.043,.007,'钢')
 
   # Lighting gantries
   for side in [-1,1]:

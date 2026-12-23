@@ -17,8 +17,13 @@ def avenue(x,y1,y2,w,lamps=True,two=True):
    for j in range(int(l//9)):plane(0,-l/2+j*9+3.653,.062,.117,4.621,'路黄')
   for s in [-1,1]:
    plane((w/2-.323)*s,0,.059,.093,l,'标线')
-   box((w/2+.097)*s,0,.038,.224,l,.135,'台阶')
-   plane((w/2+1.449)*s,0,.122,2.472,l,'步道')
+   # Interrupt both the curb and sidewalk at the stadium approach.
+   spans=[(0,l)]
+   if x==-96.159 and s<0 and y1<310.325<y2:
+    spans=[((307.15-y2)/2,307.15-y1),((313.5-y1)/2,y2-313.5)]
+   for yc,span in spans:
+    box((w/2+.097)*s,yc,.038,.224,span,.135,'台阶')
+    plane((w/2+1.449)*s,yc,.122,2.472,span,'步道')
    if lamps and x!=-96.159:
     for j in range(int(l//25)):
      if s>0 or not two:

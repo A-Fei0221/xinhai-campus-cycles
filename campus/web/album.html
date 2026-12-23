@@ -143,7 +143,7 @@ dialog::backdrop{background:#14121b}
   <div class="wash"></div>
   <article><div class="issue">连云港 · 苍梧路 58 号</div>
    <h1>新海园</h1>
-   <p>校园模型图册　/　七组 · 七十二景</p>
+   <p>校园模型图册　/　七组 · 七十六景</p>
    <a class="link" href="TOUR_PATH#view-evening">走进晚自习的天井 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
   </article>
   <button class="jump" id="heroZoom">修远楼 · 夜 <svg class="ico" aria-hidden="true"><use href="#magnify"/></svg></button>
@@ -180,7 +180,7 @@ const {views,sections,standalone,delivery,tour}=/*dataset*/
 const $=id=>document.getElementById(id)
 const byId=new Map(views.map(s=>[s.id,s]))
 const groups=new Map(sections.map(s=>[s.id,s.label]))
-const featured=['uniform','inscription','turnstile','uniform-back','barrier','evening','atrium','desk','math-1','pavilion','bronze','track-above']
+const featured=['uniform','inscription','turnstile','stand','pavilion-roof','evening','atrium','desk','math-1','pavilion','bronze','track-above']
 const tabs=[{id:'picked',label:'精选',items:featured.map(id=>byId.get(id))},
  ...sections.map(s=>({...s,items:views.filter(v=>v.section===s.id)})),
  {id:'all',label:'全部',items:views}]

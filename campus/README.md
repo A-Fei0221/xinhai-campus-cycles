@@ -25,7 +25,7 @@ npm run build
 
 直接打开仓库的 `docs/details.html`，可以先看按主题分类的渲染图。点击「进入三维视图」会打开对应的模型位置。漫游中的「目录 → 模型细节」与这份图册共用同一组数据。按 I 选择细节、左右键切换、R 复位、Esc 返回。
 
-- `web/studies.mjs` 记录 72 处视点、目标、光照和展示时间。例如 `#view-uniform` 看校服，`#view-inscription` 看铭牌，`#view-evening` 看天井夜景。
+- `web/studies.mjs` 记录 76 处视点、目标、光照和展示时间。新增 `#view-stand`、`#view-field-entry`、`#view-pavilion-roof`、`#view-pavilion-bell`。运行 `node test/entrance.mjs` 可检查导出模型中主席台北侧通道的净空。用 `#view-uniform` 看校服，`#view-inscription` 看铭牌，`#view-evening` 看天井夜景。
 - `web/showcase.mjs` 临时排列四名人物以便对照衣领、肩袖和裤缝。切回漫游时还原实例，模型与影片时间轴保持不变。
 - `npm run pages` 会沿用同版本模型已发布的图册。修改模型后，在本目录依次运行以下命令即可重新渲染。需要支持 WebGL 2 的 Chromium 与 FFmpeg（含 libwebp）。
 
@@ -85,5 +85,5 @@ blender -b -t 8 --python src/blender.py -- --audit
 - [白月光乱cut 远足](https://www.douyin.com/video/7628253130928524553)、[抢饭日常](https://www.douyin.com/video/7572929086302925243)、[晚自习](https://www.douyin.com/video/7706599559720235641) 用于比对北门、走廊、门厅及桥下空间。
 - [《熠熠生辉》](https://www.douyin.com/video/7693390365818178859) 中的课桌椅与走廊，以及 [2026 年校园照片](https://www.douyin.com/note/7689087206556503781) 中的铜金盾徽，用于估计家具和材质。
 - [校园旧景](https://blog.sina.com.cn/s/blog_62901c890102wkxm.html) 与 [江苏科技大学实景图](https://ssc.just.edu.cn/2025/0215/c6466a357428/page.htm) 补充石刻、园林与楼内细节。
-- “同道鼎新”大字参照照片重画，铭牌捐赠小字重新排版。门厅竖幅采用校内标语，文轩亭位置、门口通道宽度和校服色值为估计。
+- “同道鼎新”大字参照照片重画，铭牌捐赠小字重新排版。门厅竖幅采用校内标语，文轩亭保留怡园北端原址，按正面和隔水照片调整手写匾额、柱础、悬钟和亭后环境。楹联小款、操场入口宽度及校服色值为估计。
 - 学校名称、校徽与题字用作场景识别，相关标识权益归原权利人。人物、板书和陈设为示意，建筑、路径与颜色根据可见画面估算。此项目仅供欣赏，不能用作实地导航或测绘。项目未打包参考视频、现场照片或个人信息。

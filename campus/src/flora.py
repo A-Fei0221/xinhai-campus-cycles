@@ -63,12 +63,12 @@ def broadleaf(key,tall=False,willow=False):
  for i in range(32):
   a=U(0,tau);r=U(0,1.73);t=U(.1,1.)
   leafcard(cos(a)*r,sin(a)*r,4.63+(4.693 if tall else 3.719)*t,U(-pi,pi),U(-1.51,1.51),U(1.65,2.321),U(1.748,2.684),'冠叶',.35+.589*t,.61,source=(0,0,5.99),roll=U(-1.1,1.1))
-def conifer(key,cedar=True):
+def conifer(key,cedar=True,skirt=0):
  part(TREES,key,True,'trees')
  trunk(1.8,'树皮',.17,.0)
  post((0,0,1.67),(0,0,10.12),.151,'树皮',7,.025)
  a0=U(0,tau)
- for l in range(12):
+ for l in range(skirt,12):
   z=1.816+l*.728
   R=(3.477 if cedar else 2.114)*(1-l/12.43)+.246
   n=9 if l<9 else 5
@@ -120,6 +120,7 @@ def row(a,b,n,h0,h1,key=None,shake=.16,g=TREES,z=.024,tint=None):
  for i in range(n):
   t=i/max(1,n-1)
   x=mix(a[0],b[0],t)+U(-shake,shake);y=mix(a[1],b[1],t)+U(-shake,shake)
+  if a[0]==-102.935 and 307<y<313.5:y=305.81
   tree(x,y,U(h0,h1),key,tint,g,z)
 def copse(x,y,w,d,n,h=(6,12),avoid=None,g=TREES):
  positions=[]
@@ -242,16 +243,17 @@ def wetland():
  trails=unary_union([LineString(p).buffer(1.618) for p in paths])
  for x,y in [(130.22,140.856),(121.18,145.619),(138.416,154.611),(119.36,156.443),(132.11,168.527),(119.46,169.87),(130.44,187.81),(115.13,205.93)]:
   tree(x,y,U(7.82,11.264)*(.737 if y<148 else .912),'垂柳',g=PARK,z=.169)
- for x,y,k in [(139.188,148.947,'榉树'),(129.11,132.55,'香樟 B'),(144.6,136.811,'榉树'),(144.689,145.848,'榉树'),(138.331,137.674,'香樟 A'),(132.49,135.02,'榉树'),(157.422,137.942,'榉树'),(115.369,142.416,'香樟 A'),(151.473,171.864,'榉树'),(137.037,181.284,'香樟 B'),(132.691,199.836,'榉树')]:
+ for x,y,k in [(139.388,150.547,'榉树'),(129.11,132.55,'香樟 B'),(143.13,134.34,'榉树'),(144.689,149.148,'榉树'),(137.21,136.21,'香樟 A'),(132.49,135.02,'榉树'),(157.422,137.942,'榉树'),(115.369,142.416,'香樟 A'),(151.473,171.864,'榉树'),(137.037,181.284,'香樟 B'),(132.691,199.836,'榉树')]:
   tree(x,y,U(6.18,9.827),k,pick(WARM) if k=='榉树' else pick(GREEN),PARK)
  for x in [104.412,146.824,165.173]:
   for y in lin(125.37,201.254,12):
+   if x==146.824 and 136<y<146:continue
    if not trails.contains(Point(x,y)):tree(x+U(-.367,.362),y+U(-.242,.274),U(9.868,13.462),'水杉',g=PARK)
  for x1,x2,y in [(115,130,121.388),(146,167,122.691),(129,168,209.569)]:
   row((x1,y),(x2,y),int((x2-x1)/4.9)+1,8.64,12.82,'水杉',1.046,PARK)
  for i in range(128):
   x=U(105.374,167.4);y=U(123.83,207.31)
-  if 133<x<159 and 136<y<148.5 or 152<x<161.18 and 157<y<195:continue
+  if 133<x<159 and 134<y<150.5 or 152<x<161.18 and 157<y<195:continue
   if pond.distance(Point(x,y))>5.23 and not trails.contains(Point(x,y)):
    if i%3==0:tree(x,y,U(6.23,9.849),g=PARK)
    else:bush(x,y,U(1.3,2.532))
@@ -270,5 +272,12 @@ def wetland():
  for i in range(144):
   x=pick([184,195,206,217])
   grass(x+U(-4.02,4.),U(325.114,397.318),U(.967,1.671),.396,f=True)
+ # Whitewashed trunks and low flowers visible through the pavilion.
+ from garden import X0,D0,R0
+ conifer('亭后水杉',False,4)
+ with frame(X0,D0,0,R0):
+  for x,y in [(-2.51,8.04),(-.98,9.73),(2.12,10.48),(3.48,8.21)]:
+   place('亭后水杉',x,y,.04,U(0,tau),(.68,.68,U(.94,1.14)),GOLD,group=PARK)
+  for j in range(32):grass(U(.54,5.18),U(13.55,14.9),U(.62,.95),.08,f=True)
 def make():
  prototypes();entrance();spine();wetland()

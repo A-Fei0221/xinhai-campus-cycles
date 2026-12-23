@@ -28,7 +28,7 @@ const route=/^https?:/.test(src)?src:pathToFileURL(path.resolve(src)).href
   assert.equal(await p.innerText('#photoTitle'),'南门右侧闸机')
   await key('Escape')
   await click('[data-group="all"]')
-  assert.equal(await p.locator('.plate').count(),72)
+  assert.equal(await p.locator('.plate').count(),76)
   const paths=await p.evaluate(async()=>{
    const plates=[...document.querySelectorAll('.plate img')]
    for(const e of plates)e.loading='eager'
@@ -47,7 +47,7 @@ const route=/^https?:/.test(src)?src:pathToFileURL(path.resolve(src)).href
    return {links,errors}
   })
   assert.deepEqual(paths.errors,[])
-  assert.equal(new Set(paths.links.map(([url])=>url)).size,72)
+  assert.equal(new Set(paths.links.map(([url])=>url)).size,76)
   for(const [url,large] of paths.links){
    assert(url.includes('#view-'))
    if(route.startsWith('file:')){

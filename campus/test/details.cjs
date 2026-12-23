@@ -44,7 +44,7 @@ const route=/^https?:/.test(page)?page:pathToFileURL(path.resolve(page)).href
    await frame()
    const title=await p.innerText('#studyName')
    assert.equal(title,s.name);assert.equal(decodeURIComponent(p.url().split('#').pop()),'view-'+s.id)
-   if(['math-1','math-3','turnstile','atrium','evening'].includes(s.id))await take(s.id)
+   if(['stand','field-entry','pavilion-roof','pavilion-bell','math-1','math-3','turnstile','atrium','evening'].includes(s.id))await take(s.id)
    await key('ArrowRight')
   }
   console.log('All',studies.length,'views',errors)
